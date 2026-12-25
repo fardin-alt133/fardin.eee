@@ -31,7 +31,7 @@ h1{font-size:clamp(40px,6.4vw,72px);text-transform:uppercase}h2{font-size:clamp(
 .card b{display:block;font:600 18px/1.3 var(--d)}.card span{color:var(--muted);font-size:14px}.card img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:12px}
 .tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 12px;margin:8px 6px 0 0;font-size:13px}
 .marq{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);padding:14px 0;font:600 20px var(--d);color:var(--muted)}
-.marq div{display:inline-block;animation:m 30s linear infinite}@keyframes m{to{transform:translateX(-50%)}}
+.marq div{display:inline-block;animation:m 45s linear infinite}@keyframes m{to{transform:translateX(-50%)}}
 footer{padding:48px 0;text-align:right}
 @media(max-width:900px){.z,.z.flip{grid-template-columns:1fr;padding:48px 0}.flip>.txt{order:0}#burger{display:block}
 #links{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:8px}#links.open{display:flex}}
@@ -54,7 +54,7 @@ footer{padding:48px 0;text-align:right}
 <div class="wrap">
 <nav><a class="brand" href="#home" id="brand"></a><div id="links"></div><button class="tb" id="theme" aria-label="Switch theme">◐</button><button class="tb" id="burger" aria-label="Menu">☰</button><div id="prog"></div></nav>
 <header class="z hero" id="home">
- <div><div class="mono" id="tag"></div><h1>Hello, I’m<br><span id="name"></span></h1><div class="rot">I explore <b id="rot"></b></div><p id="bio"></p><div class="btns" id="btns"></div></div>
+ <div><div class="mono" id="tag"></div><h1>Hello, I’m<br><span id="name"></span></h1><div class="rot">I explore <b id="rot"></b></div><div class="btns" id="btns"></div></div>
  <div class="panel"><div class="orb"><img id="av" alt="Profile photo"></div><div class="stats" id="stats"></div></div>
 </header>
 <div class="marq" aria-hidden="true"><div id="mq"></div></div>
@@ -65,14 +65,14 @@ footer{padding:48px 0;text-align:right}
 /* Edit only CONFIG */
 const C = {
   name:"Fardin", brand:"fardin.eee", tagline:"EEE Undergraduate",
-  bio:"Designing and building next-generation technology from the ground up.",
+  motto:"Designing and building next-generation technology from the ground up.",
   avatar:"forme.png", resumeUrl:"#",
   socials:[
     ["GitHub","https://github.com/fardin-alt133"],
     ["LinkedIn","https://www.linkedin.com/in/fariyad-fardin-meah-355a64384/"],
     ["Email","mailto:fariyad.eee@gmail.com"]],
   about:"I am an Electrical and Electronic Engineering (EEE) undergraduate at Premier University, passionate about exploring emerging technologies and developing practical engineering solutions. My areas of interest include Embedded Systems, IoT, Microwave Engineering, RF Sensing Technology, Metamaterial Absorbers, Programming, and Semiconductor Technologies. I am continuously strengthening my technical and problem-solving skills through hands-on projects, technical learning, and research-oriented work, with a particular focus on RF and electromagnetic engineering, electronic systems, and innovative hardware applications.",
-  interests:["Microwave Metamaterial Absorber","Embedded Systems","IoT","Robotics"],
+  interests:["Circuit Design","Microwave Metamaterial Absorber","Embedded Systems","IoT","Robotics"],
   info:[["🎓 University","Premier University, Chittagong"],["⚡ Department","Electrical & Electronic Engineering"],["📅 Academic Year","2nd Year, 4th Semester"],["📍 Location","Chattogram, Bangladesh"]],
   skills:[
     ["🔌 Hardware & Microcontrollers",["Arduino","ESP32","IC","Stepper Motor"]],
@@ -97,13 +97,13 @@ const link=(u,t,c='')=>`<a class="btn ${c}" href="${u}" target="_blank" rel="noo
 const card=(t,a='',b='')=>`<div class="card"><div class="mono">${b}</div><b>${t}</b><span>${a}</span></div>`;
 const tags=a=>map(a,i=>`<span class="tag">${i}</span>`);
 const sec=(id,label,title,body,i)=>`<section class="z ${i%2?'':'flip'}" id="${id}"><div class="txt"><div class="mono">${label}</div><h2>${title}</h2></div><div>${body}</div></section>`;
-$('#brand').textContent=C.brand; $('#tag').textContent=C.tagline; $('#name').textContent=C.name; $('#bio').textContent=C.bio;
+$('#brand').textContent=C.brand; $('#tag').textContent=C.tagline; $('#name').textContent=C.name;
 const socials=map(C.socials,([t,u])=>link(u,t));
 $('#btns').innerHTML='<a class="btn primary" href="#projects">View Projects</a>'+(C.resumeUrl!=='#'?link(C.resumeUrl,'Resume'):'')+socials;
 $('#end').innerHTML=socials;
 $('#stats').innerHTML=map([[C.projects,'Projects'],[C.achievements,'Achievements'],[C.skills.flatMap(s=>s[1]),'Skills & tools']],([a,l])=>`<div><b>${a.length}</b><span>${l}</span></div>`);
 $('#av').onerror=e=>e.target.parentNode.remove(); $('#av').src=C.avatar;
-const mq=map(C.skills.flatMap(s=>s[1]),i=>`${i} ✦ `); $('#mq').innerHTML=mq+mq;
+const mq=map(Array(3).fill(C.motto),i=>`${i} ✦ `); $('#mq').innerHTML=mq+mq;
 const secs=[
  ['about','About','About Me',`<p>${C.about}</p>${tags(C.interests)}<div class="grid" style="margin-top:22px">${map(C.info,([l,v])=>card(v,'',l))}</div>`],
  ['skills','Skills','Skills & Tools',`<div class="grid">${map(C.skills,([h,a])=>`<div class="card"><b>${h}</b>${tags(a)}</div>`)}</div>`],
